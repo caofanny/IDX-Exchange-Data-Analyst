@@ -46,8 +46,7 @@ high_missing_listing = missing_columns_listing[missing_columns_listing["missing_
 
 # Metadata fields not needed for analysis
 cols_to_drop_metadata = [
-    'ListingKey', 'ListingKeyNumeric', 'ListingId', 'MlsStatus', 'ListAgentEmail',
-    'ListAgentFirstName', 'ListAgentLastName', 'ListAgentFullName', 'ListAgentAOR',
+    'ListingKey', 'ListingKeyNumeric', 'MlsStatus', 'ListAgentEmail', 'ListAgentAOR',
     'CoListAgentFirstName', 'CoListAgentLastName','BuyerAgentMlsId', 'BuyerAgentFirstName', 
     'BuyerAgentLastName', 'CoBuyerAgentFirstName', 'BuyerAgentAOR', 'CoListOfficeName', 
     'BuyerOfficeAOR', 'BuyerAgencyCompensation', 'BuyerAgencyCompensationType',
@@ -75,12 +74,12 @@ print("Listing columns dropped #: " + str(len(cols_to_drop_listing)))
 
 '''
 Sold columns BEFORE dropping: 86
-Sold columns AFTER dropping: 49
-Sold columns dropped #: 37
+Sold columns AFTER dropping: 50
+Sold columns dropped #: 36
 
 Listing columns BEFORE dropping: 86
-Listing columns AFTER dropping: 44
-Listing columns dropped #: 46
+Listing columns AFTER dropping: 45
+Listing columns dropped #: 45
 '''
 
 # ---------------------------------------------------------------
