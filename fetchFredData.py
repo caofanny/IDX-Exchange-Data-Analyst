@@ -13,42 +13,33 @@ mortgage_monthly = (
     .reset_index()
 )
 
-# Step 3 – Create a matching year_month key on the MLS datasets
-df_sold = pd.read_csv("All_Months_Sold.csv")
-df_listing = pd.read_csv("All_Months_Listing.csv")
+# Step 3 & 4 – Merge in chunks to avoid running out of memory
+def add_rates(in_file, out_file, date_col, preview_cols):
+    first = True
+    total = 0
+    nulls = 0
+    for chunk in pd.read_csv(in_file, chunksize=100_000, low_memory=False):
+        chunk["year_month"] = pd.to_datetime(chunk[date_col], errors="coerce").dt.to_period("M")
+        merged = chunk.merge(mortgage_monthly, on="year_month", how="left")
 
-# Sold dataset — key off CloseDate
-df_sold['year_month'] = pd.to_datetime(df_sold['CloseDate']).dt.to_period('M')
+        if first:
+            print(merged[preview_cols].head())   # Step 5 preview, first chunk only
 
-# Listings dataset — key off ListingContractDate
-df_listing['year_month'] = pd.to_datetime(df_listing['ListingContractDate']).dt.to_period('M')
+        merged.to_csv(out_file, mode="w" if first else "a", header=first, index=False)
+        first = False
+        total += len(merged)
+        nulls += merged["rate_30yr_fixed"].isnull().sum()
 
-# Step 4 – Merge
-sold_with_rates = df_sold.merge(mortgage_monthly, on='year_month', how='left')
-listings_with_rates = df_listing.merge(mortgage_monthly, on='year_month', how='left')
-sold_with_rates.to_csv("Sold_With_Rates.csv", index=False)
-listings_with_rates.to_csv("Listing_With_Rates.csv", index=False)
+    # Step 5 – Validate the merge
+    print(f"{out_file}: {total:,} rows written, {nulls:,} rows missing a rate\n")
 
-# Step 5 – Validate the merge
-# Check for any unmatched rows (rate should not be null)
-print("Number of null rows (sold): " + str(sold_with_rates['rate_30yr_fixed'].isnull().sum()))
-print("Number of null rows (listing): " + str(listings_with_rates['rate_30yr_fixed'].isnull().sum()))
-'''
-None missing
-'''
-
-print(
-    sold_with_rates[
-        ['CloseDate', 'year_month', 'ClosePrice', 'rate_30yr_fixed']
-    ].head()
-)
+add_rates("All_Months_Sold.csv", "Sold_With_Rates.csv", "CloseDate",
+          ["CloseDate", "year_month", "ClosePrice", "rate_30yr_fixed"])
+add_rates("All_Months_Listing.csv", "Listing_With_Rates.csv", "ListingContractDate",
+          ["ListingContractDate", "year_month", "ListPrice", "rate_30yr_fixed"])
 
 '''
-Sold Rates
-    CloseDate year_month  ClosePrice  rate_30yr_fixed
-0  2024-01-26    2024-01    240000.0           6.6425
-1  2024-01-05    2024-01    815000.0           6.6425
-2  2024-01-05    2024-01    810000.0           6.6425
-3  2024-01-02    2024-01   2100000.0           6.6425
-4  2024-01-22    2024-01   1950000.0           6.6425
+Expected:
+Sold_With_Rates.csv: 480,484 rows written, 0 rows missing a rate
+Listing_With_Rates.csv: 630,083 rows written, 0 rows missing a rate
 '''

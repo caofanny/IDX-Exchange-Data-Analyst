@@ -74,12 +74,12 @@ print("Listing columns dropped #: " + str(len(cols_to_drop_listing)))
 
 '''
 Sold columns BEFORE dropping: 86
-Sold columns AFTER dropping: 50
-Sold columns dropped #: 36
+Sold columns AFTER dropping: 53
+Sold columns dropped #: 33
 
 Listing columns BEFORE dropping: 86
-Listing columns AFTER dropping: 45
-Listing columns dropped #: 45
+Listing columns AFTER dropping: 48
+Listing columns dropped #: 42
 '''
 
 # ---------------------------------------------------------------
