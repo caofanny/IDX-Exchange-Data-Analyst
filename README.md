@@ -92,9 +92,35 @@ python outlier_data_quality.py
 
 Open `market_analysis.twbx` in Tableau and refresh the data sources (**Data → Refresh**) to load the latest `Sold_Flagged.csv` and `Listing_Flagged.csv`.
 
-## Dashboard
+## Dashboards
 
-`market_analysis.twbx` shows median close price, price per sq ft and living area with % change over the selected period, plus the close-to-original-list ratio, average days on market, closed sales, new listings, and top agents and brokerages.
+### Market analysis (`market_analysis.twbx`)
 
-- Pick the period with the **Start Month** and **End Month** controls. The % change compares those two months, so choose the same month a year apart for year-over-year.
-- Filter by county, city, postal code and property sub type. Outliers are excluded by default.
+**1. Housing Market Dashboard.** Tracks prices and activity over time:
+
+- Median close price, price per sq ft and living area, with % change over the selected period
+- Close-to-original-list ratio and average days on market
+- Closed sales and new listings by month
+
+**2. California Housing Prices & Property Characteristics.** Shows what drives home prices:
+
+- A city table ranked by median close price, living area or price per sq ft (chosen with **Rank Cities By Area**)
+- **Price vs Rooms:** median close price by bedroom or bathroom count, excluding counts with fewer than 30 sales
+- **Close Price Distribution by Property Subtype:** box plots comparing price ranges across condos, single-family homes, townhouses, duplexes and other subtypes
+
+Pick the period with the **Start Month** and **End Month** controls. The % change compares those two months, so choose the same month a year apart for year-over-year. Filter by county, city, postal code and property sub type. Outliers are excluded by default.
+
+### Competitive analysis (`competitive_analysis.twbx`)
+
+**1. California Real Estate Competitive Analysis.** Shows who leads the market:
+
+- Top listing agents by sales volume and units sold
+- Top brokerages by sales volume and units sold
+
+**2. California Housing Market Competitiveness.** Shows where homes sell fastest and above asking:
+
+- **Market Competitiveness by City:** each city plotted by average days on market and average close-to-original-list ratio, with bubble size showing closed sales. Reference lines at 100% of asking and at average days on market split cities into four groups, from hot (fast and above asking) to slow (long and below asking). Cities with fewer than 30 sales are excluded.
+- **Above-Asking Sales Rate by City:** share of sales that closed above original list price
+- **Top Fastest-Selling Cities:** cities with the lowest average days on market
+
+Filter by month, county, city, postal code and property sub type. Outliers are excluded by default.
